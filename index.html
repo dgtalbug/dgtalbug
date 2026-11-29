@@ -425,6 +425,35 @@
         .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
         #net { display: none; }
       }
+
+      /* ————— Responsive refinements ————— */
+      /* Engineering surface: hairlines drawn per tile so rows of 5 or 6 tools wrap cleanly at any width */
+      .tech-list, .tech-list.cols-6 { grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: hidden; }
+      .tech-list.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tech { border: 0 !important; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); margin: 0 -1px -1px 0; }
+      .tech strong { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+      .tech .ic, .tech .lu { flex: none; }
+      @media (max-width: 1040px) {
+        .tech-list, .tech-list.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .tech-list > .tech:last-child:nth-child(3n + 2) { grid-column: span 2; }
+      }
+      @media (max-width: 560px) {
+        .tech-list, .tech-list.cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .tech-list > .tech:last-child:nth-child(3n + 2) { grid-column: auto; }
+        .tech-list > .tech:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .tech { min-height: 76px; padding: 13px 12px; gap: 9px; }
+        .hero h1 { font-size: clamp(2rem, 10vw, 3.4rem); }
+        .metric { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
+        .metric .metric-text { grid-column: 1; grid-row: auto; }
+        .metric-value { flex-direction: row; align-items: baseline; gap: 10px; }
+      }
+      /* Legibility floor for small mono labels */
+      .metric-value small, .impact-context strong, .casefile-type, .casefile-evidence strong,
+      .surface-label span, .education-card span, .marquee-label { font-size: max(0.72rem, 11.5px); }
+      .tech span { font-size: max(0.72rem, 11.5px); }
+      html, body { overflow-x: clip; }
+      @media (max-width: 560px) { .rotator { display: grid; height: 2.6em; } .rotator span { white-space: normal; height: auto; } }
+      @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .identity-card { min-width: 0; } }
     </style>
   </head>
   <body>
